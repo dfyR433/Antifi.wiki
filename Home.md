@@ -1,8 +1,4 @@
-# ESP32 WiFi Penetration Testing Framework - Project Wiki
-
-## Project Overview
-
-**ESP32 WiFi Penetration Testing Framework** is a comprehensive, feature-rich toolkit for WiFi security testing, monitoring, and analysis built on the ESP32 platform. Originally developed as "Antifi," this framework enables cybersecurity professionals, network administrators, and researchers to perform authorized security assessments of wireless networks.
+# Welcome to Project Wiki
 
 ## Hardware Requirements
 
