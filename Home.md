@@ -4,15 +4,15 @@
 
 ### Required Components
 1. **ESP32 Development Board**
-   - Recommended: ESP32-WROOM-32 & ESP32-S3 (more RAM)
-   - Alternative: ESP32-S2 & ESP32-C3 (RISC-V variant)
+   - Recommended: ESP32-WROOM-32 or ESP32-S3 (more RAM)
+   - Alternative: ESP32-S2 or ESP32-C3 (RISC-V variant)
 
 ### Board Compatibility
 | Board Model | RAM | Flash | Recommended |
 |-------------|-----|-------|-------------|
 | ESP32-WROOM-32 | 520KB | 4MB | ✓✓✓ |
 | ESP32-S2 | 320KB | 4MB | ✓ |
-| ESP32-S3 | 512KB + 2MB PSRAM | 8-16MB | ✓✓✓ |
+| ESP32-S3 | 512KB + 2MB PSRAM | 8-16MB | ✓✓✓✓ |
 | ESP32-C3 | 400KB | 4MB | ✓✓ |
 
 ## Installation & Setup
@@ -45,7 +45,7 @@
 ║   inject<i> -i <hex> -ch <ch> -pps <rate> -m <max|non>                           ║
 ║     Example: inject0 -i 00 00 00 -ch 6 -pps 100 -m 1000                          ║
 ║     -i: Packet data in hex (space-separated bytes)                               ║
-║     -ch: Channel 1-13                                                            ║
+║     -ch: Channel 1-14                                                            ║
 ║     -pps: Packets per second                                                     ║
 ║     -m: Max packets or 'non' for unlimited                                       ║
 ║   list_injectors                List all active packet injectors                 ║
@@ -57,8 +57,7 @@
 ║   deauth -s <src mac> -t <tgt mac> -c <channel> -p <packets per second>          ║
 ║                                                                                  ║
 ║ CAPTIVE PORTAL:                                                                  ║
-║   captive_portal -s <ssid> -p <pass> -t <type> -m <mac> -e <encryption>          ║
-║     Types: wifi, google, microsoft, apple, facebook                              ║
+║   captive_portal <ssid> <pass> <type>                                            ║
 ║                                                                                  ║
 ║ MANAGEMENT:                                                                      ║
 ║   stop                        Stop all attacks/portals/scans                     ║
@@ -87,13 +86,4 @@ python serial_terminal.py -p <port>
 
 ### Planned Features
 1. **WPA3 Support**: Enhanced security protocol support
-2. **Bluetooth Testing**: Add BLE security testing capabilities
-3. **Web Interface**: Browser-based control panel
-4. **SD Card Logging**: Persistent storage of captures
-5. **GPS Integration**: Geotagging of discovered networks
-6. **Automated Reporting**: Generate PDF reports of findings
-
-### Version History
-- **v1.2** (Current): Basic scanning, sniffing, injection, captive portal
-- **v1.3** (Planned): WPA3 support, improved UI
-- **v2.0** (Future): Web interface, automated attacks
+2. **Automated Reporting**: Generate PDF reports of findings
