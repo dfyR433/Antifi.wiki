@@ -43,7 +43,6 @@
 ║                                                                                  ║
 ║ PACKET INJECTION:                                                                ║
 ║   inject<i> -i <hex> -ch <ch> -pps <rate> -m <max|non>                           ║
-║     Example: inject0 -i 00 00 00 -ch 6 -pps 100 -m 1000                          ║
 ║     -i: Packet data in hex (space-separated bytes)                               ║
 ║     -ch: Channel 1-14                                                            ║
 ║     -pps: Packets per second                                                     ║
@@ -51,28 +50,40 @@
 ║   list_injectors                List all active packet injectors                 ║
 ║                                                                                  ║
 ║ BEACON ATTACK:                                                                   ║
-║   beacon -s                  Start beacon spam attack                            ║
+║   beacon -s                   Start beacon spam attack                           ║
 ║                                                                                  ║
 ║ DEAUTH ATTACK:                                                                   ║
 ║   deauth -s <src mac> -t <tgt mac> -c <channel> -p <packets per second>          ║
 ║                                                                                  ║
 ║ CAPTIVE PORTAL:                                                                  ║
 ║   captive_portal <ssid> <pass> <type>                                            ║
+║     Types: wifi, google, microsoft, apple, facebook                              ║
+║                                                                                  ║
+║ FILESYSTEM / SD:                                                                 ║
+║   sd_info                      Show SD card information (type/size/usage)        ║
+║   sd_ls [opts] [path]          List files (opts: -h human, -r recursive,         ║
+║                                 -e <ext> filter by extension)                    ║
+║   sd_tree [opts] [path]        Show ASCII tree (opts: -h human, -d <depth>)      ║
+║   sd_rm [-r] [-y] <path>       Remove file or directory.                         ║
+║                                 -r : recursive delete (requires -y to execute)   ║
+║                                 -y : confirm & perform deletes when -r used      ║
 ║                                                                                  ║
 ║ MANAGEMENT:                                                                      ║
 ║   stop                        Stop all attacks/portals/scans                     ║
-║   stop -p <name|all>          Stop specific sender or all senders                ║
+║   stop -p <name|all>          Stop specific injector or all injectors            ║
 ║   creds                       Show captured credentials                          ║
-║   clear                       Clear all credentials and senders                  ║
+║   clear                       Clear all credentials and injectors                ║
 ║   version / v                 Show firmware version                              ║
 ║   help / ?                    Show help menu                                     ║
 ║                                                                                  ║
 ║ NOTES:                                                                           ║
 ║   • Use '' for empty password (two single quotes)                                ║
 ║   • Packet data must be in hex format (e.g., 08 00 27 AA BB CC)                  ║
-║   • Sender names must be 'send' followed by a number (e.g., send1, send2)        ║
+║   • Injectors names must be 'inject' followed by a number (e.g., inject0)        ║
 ║   • Sniffer output is a pcapng format                                            ║
-║   • Maximum packet size: 512 bytes                                               ║
+║   • Maximum packet size: 2346 bytes                                              ║
+║   • sd_ls: use -e <ext> without dot (e.g. -e pcap). Case-insensitive.            ║
+║   • sd_rm -r is dry-run by default; add -y to actually perform deletions.        ║
 ║                                                                                  ║
 ╚══════════════════════════════════════════════════════════════════════════════════╝
 ```
