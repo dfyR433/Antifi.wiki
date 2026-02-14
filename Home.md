@@ -82,7 +82,7 @@
 ║   • Injectors names must be 'inject' followed by a number (e.g., inject0)        ║
 ║   • Sniffer output is a pcapng format                                            ║
 ║   • Maximum packet size: 2346 bytes                                              ║
-║   • sd_ls: use -e <ext> without dot (e.g. -e pcap). Case-insensitive.            ║
+║   • sd_ls: use -e <ext> without dot (e.g. -e pcapng). Case-insensitive.          ║
 ║   • sd_rm -r is dry-run by default; add -y to actually perform deletions.        ║
 ║                                                                                  ║
 ╚══════════════════════════════════════════════════════════════════════════════════╝
@@ -93,8 +93,7 @@
 python serial_terminal.py -p <port>
 ```
 
-## Roadmap & Future Development
-
-### Planned Features
-1. **WPA3 Support**: Enhanced security protocol support
+## Planned Features
+1. **SAE Attacks**: SAE security analysis
+2. **WPA3 Support**: Enhanced security protocol support
 2. **Automated Reporting**: Generate PDF reports of findings
