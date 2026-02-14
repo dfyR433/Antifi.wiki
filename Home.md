@@ -42,7 +42,7 @@
 ║   scan -t <ap || sta>         Scan for WiFi networks or clients                  ║
 ║                                                                                  ║
 ║ PACKET INJECTION:                                                                ║
-║   inject<i> -i <hex> -ch <ch> -pps <rate> -m <max|non>                           ║
+║   inject -i <hex> -ch <ch> -pps <rate> -m <max|non>                              ║
 ║     -i: Packet data in hex (space-separated bytes)                               ║
 ║     -ch: Channel 1-14                                                            ║
 ║     -pps: Packets per second                                                     ║
@@ -50,10 +50,10 @@
 ║   list_injectors                List all active packet injectors                 ║
 ║                                                                                  ║
 ║ BEACON ATTACK:                                                                   ║
-║   beacon -s                   Start beacon spam attack                           ║
+║   beacon -s                    Start beacon spam attack                          ║
 ║                                                                                  ║
 ║ DEAUTH ATTACK:                                                                   ║
-║   deauth -s <src mac> -t <tgt mac> -c <channel> -p <packets per second>          ║
+║   deauth -s <src mac> -t <tgt mac> -c <channel> -p <pps>                         ║
 ║                                                                                  ║
 ║ CAPTIVE PORTAL:                                                                  ║
 ║   captive_portal <ssid> <pass> <type>                                            ║
@@ -67,6 +67,16 @@
 ║   sd_rm [-r] [-y] <path>       Remove file or directory.                         ║
 ║                                 -r : recursive delete (requires -y to execute)   ║
 ║                                 -y : confirm & perform deletes when -r used      ║
+║   sd_rmdir <path>              Remove empty directory only                       ║
+║                                                                                  ║
+║ POWER FILES (utility):                                                           ║
+║   sd_du [-h] [path]            Disk usage (recursive). -h for human readable     ║
+║   sd_cat <file>                Print small text file to serial (capped)          ║
+║   sd_mv [-f] <src> <dst>       Move/rename (use -f to overwrite)                 ║
+║   sd_cp [-f] <src> <dst>       Copy file (use -f to overwrite)                   ║
+║   sd_head [-n <lines>] <file>  Print first N lines (default 10)                  ║
+║   sd_tail [-n <lines>] <file>  Print last N lines (default 10), safe cap         ║
+║   sd_find [opts] <substr|ext>  Find files by substring or -e <ext> (recursive)   ║
 ║                                                                                  ║
 ║ MANAGEMENT:                                                                      ║
 ║   stop                        Stop all attacks/portals/scans                     ║
@@ -80,11 +90,11 @@
 ║   • Use '' for empty password (two single quotes)                                ║
 ║   • Packet data must be in hex format (e.g., 08 00 27 AA BB CC)                  ║
 ║   • Injectors names must be 'inject' followed by a number (e.g., inject0)        ║
-║   • Sniffer output is a pcapng format                                            ║
+║   • Sniffer output is pcapng format                                              ║
 ║   • Maximum packet size: 2346 bytes                                              ║
-║   • sd_ls: use -e <ext> without dot (e.g. -e pcapng). Case-insensitive.          ║
-║   • sd_rm -r is dry-run by default; add -y to actually perform deletions.        ║
-║                                                                                  ║
+║   • SD paths are absolute (start with /)                                         ║
+║   • sd_rm refuses '/' and is dry-run by default for recursive operations         ║
+║   • sd_cat and sd_head/tail cap output to avoid blocking serial for long perids  ║
 ╚══════════════════════════════════════════════════════════════════════════════════╝
 ```
 
