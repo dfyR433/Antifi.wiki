@@ -7,6 +7,14 @@
    - Recommended: ESP32-WROOM-32 or ESP32-S3 (more RAM)
    - Alternative: ESP32-S2 or ESP32-C3 (RISC-V variant)
 
+2. **SD Card Reader Module** (Optional)
+   - VCC: 5v or 3.3v
+   - GND: GND
+   - MISO: GPIO 19
+   - MOSI: GPIO 23
+   - SCK: GPIO 18
+   - CS: GPIO 5
+
 ### Board Compatibility
 | Board Model | RAM | Flash | Recommended |
 |-------------|-----|-------|-------------|
@@ -16,8 +24,6 @@
 | ESP32-C3 | 400KB | 4MB | ✓✓ |
 
 ## Installation & Setup
-
-### Step-by-Step Installation
 
 ### One-Click Installation: Web Flasher
 1. **Connect ESP32** via USB
