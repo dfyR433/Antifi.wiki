@@ -2,7 +2,6 @@
 
 ## Hardware Requirements
 
-### Required Components
 1. **ESP32 Development Board**
    - Recommended: ESP32-WROOM-32 or ESP32-S3 (more RAM)
    - Alternative: ESP32-S2 or ESP32-C3 (RISC-V variant)
