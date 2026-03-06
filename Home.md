@@ -24,7 +24,6 @@
 
 ## Installation & Setup
 
-### One-Click Installation: Web Flasher
 1. **Connect ESP32** via USB
 2. **Open Browser** to: https://espressif.github.io/esptool-js/ or https://esptool.spacehuhn.com/
 3. **Click "Connect"** → Select your ESP32
@@ -43,16 +42,16 @@
 ║ SNIFFING:                                                                        ║
 ║   sniff -c <ch || all>        Sniff WiFi on all channels or specific channel     ║
 ║                                                                                  ║
-║ SCANNING:                                                                        ║
-║   scan -t <ap || sta>         Scan for WiFi networks or clients                  ║
-║                                                                                  ║
 ║ PACKET INJECTION:                                                                ║
-║   inject -i <hex> -ch <ch> -pps <rate> -m <max|non>                              ║
+║   inject<n> -i <hex> -c <ch> -p <rate> -m <max|non> -r <dbm>                     ║
 ║     -i: Packet data in hex (space-separated bytes)                               ║
 ║     -ch: Channel 1-14                                                            ║
-║     -pps: Packets per second                                                     ║
+║     -p: Packets per second                                                       ║
 ║     -m: Max packets or 'non' for unlimited                                       ║
-║   list_injectors                List all active packet injectors                 ║
+║     -r: Tx power in dBm                                                          ║
+║                                                                                  ║
+║ SCANNING:                                                                        ║
+║   scan -t <ap || sta>         Scan for WiFi networks or clients                  ║
 ║                                                                                  ║
 ║ BEACON ATTACK:                                                                   ║
 ║   beacon -s                    Start beacon spam attack                          ║
@@ -91,15 +90,6 @@
 ║   version / v                 Show firmware version                              ║
 ║   help / ?                    Show help menu                                     ║
 ║                                                                                  ║
-║ NOTES:                                                                           ║
-║   • Use '' for empty password (two single quotes)                                ║
-║   • Packet data must be in hex format (e.g., 08 00 27 AA BB CC)                  ║
-║   • Injectors names must be 'inject' followed by a number (e.g., inject0)        ║
-║   • Sniffer output is pcapng format                                              ║
-║   • Maximum packet size: 2346 bytes                                              ║
-║   • SD paths are absolute (start with /)                                         ║
-║   • sd_rm refuses '/' and is dry-run by default for recursive operations         ║
-║   • sd_cat and sd_head/tail cap output to avoid blocking serial for long perids  ║
 ╚══════════════════════════════════════════════════════════════════════════════════╝
 ```
 
